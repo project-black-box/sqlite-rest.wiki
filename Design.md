@@ -48,6 +48,53 @@ sqlite/primary-key id
 sqlite/foreign-key employees
 ```
 
+## We should map HTTP Status Codes to SQLite error codes
+
+- The sqlite error codes can be found [here](https://www.sqlite.org/rescode.html) and [here](https://www.sqlite.org/c3ref/c_abort.html).
+- Available HTTP Status codes can be found [here](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)
+
+Ideally, in the case of an error we should be populating an `errors` object in the response, e.g.
+
+```
+{
+  "errors": [
+    {
+      "status": 403,
+      "detail": "SQLITE_CONSTRAINT",
+      "code": 19,
+      "links": {
+        "about": "https://www.sqlite.org/rescode.html#constraint"
+      }
+    }
+  ]
+}
+```
+
+## HATEOAS
+
+i.e. Provide links for API navigation in the responses:
+
+```
+GET /employees
+{
+  "data": [
+    {
+      "id":1,
+      "name":"Paul",
+      "links": [
+        {
+          "salary": "http://www.domain.com/employees/1/salaryStatements"
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Pagination
+
+We can possibly do this with sqlite limit / first.
+
 ## GET - Request data for a collection/resource
 
 - Idempotent: yes
