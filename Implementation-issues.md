@@ -13,3 +13,7 @@ Need to investigate the truth of the following:
 
 - We need to find a way to detect primary keys and foreign keys and store them in a structure in the app's memory. This will need to happen every time that the application loads and not on every request, as it will slow down the request significantly.
 - If we support creating and altering tables in the future, then we'll have to repopulate the structure.
+
+# parser
+
+- We need a way to parse the create table statements of the sqlite file from the sqlite_master table. We can do this using the [parser.y](https://www.sqlite.org/src/artifact?ci=trunk&filename=src/parse.y) of the latest sqlite, or this repo [sqlite-createtable-parser](https://github.com/marcobambini/sqlite-createtable-parser). Unfortunately, both are going to output code in C, so we need to find a way to translate that to python, or find an interop solution.
